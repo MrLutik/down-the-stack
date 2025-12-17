@@ -152,17 +152,8 @@ WireGuard auto-creates routes only for IPs within the interface subnet. We need 
 ```
 
 ### 4. (Optional) Allow Internet Access via Home VPN
+You can't. The only workaround is to keep a second config tunneling directly to your home based wg-server.
 
-If you want to route internet traffic through home when commercial VPN is down:
-
-```routeros
-# Add to masquerade address list
-/ip firewall address-list add list=NAT-Allowed address=10.100.50.5
-
-# Add forward rule to WAN
-/ip firewall filter add chain=forward src-address=10.100.50.5 \
-    out-interface=<wan-interface> action=accept
-```
 
 ---
 
